@@ -30,28 +30,19 @@ export class AudioGeneratorService {
                     language: "English",
                 },
                 {
-                    responseType: "arraybuffer",
-                    timeout: 30000, // 30 second timeout
+                    responseType: "arraybuffer", // Important for audio data
+                    timeout: 30000,
                 }
             );
 
             console.log(`API Response Status: ${response.status}`);
             console.log(`Audio Data Size: ${response.data.length} bytes`);
 
-            // Create audio directory if it doesn't exist
-            const audioDir = path.join(process.cwd(), "public", "audio");
-            if (!fs.existsSync(audioDir)) {
-                fs.mkdirSync(audioDir, { recursive: true });
-            }
+            // Convert buffer to base64
+            const base64Audio = Buffer.from(response.data).toString('base64');
+            const dataUri = `data:audio/mp3;base64,${base64Audio}`;
 
-            // Save audio file
-            const fileName = `${slideId}.mp3`;
-            const filePath = path.join(audioDir, fileName);
-
-            fs.writeFileSync(filePath, response.data);
-
-            // Return public URL path
-            return `/audio/${fileName}`;
+            return dataUri;
         } catch (error) {
             console.error("Error generating audio:", error);
             throw new Error("Failed to generate audio");
