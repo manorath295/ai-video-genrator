@@ -6,8 +6,8 @@ const connectionString = `${process.env.DATABASE_URL}`
 
 const adapter = new PrismaPg({ connectionString })
 const prismaClientSingleton=()=>{
-    return new PrismaClient({ adapter,log: ['query', 'warn', 'error'], // choose what you want
-    errorFormat: 'pretty' })
+    return new PrismaClient({ adapter,// choose what you want
+})
 }
 declare const globalThis:{
     prismaGlobal:ReturnType<typeof prismaClientSingleton>

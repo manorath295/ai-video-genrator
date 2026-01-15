@@ -1,9 +1,9 @@
 import { requiredAuth } from "@/module/auth/utils/auth-utils";
-import Image from "next/image";
+import DashboardHome from "@/module/dashboard/ChatBot";
 
 export default async function Home() {
   await requiredAuth()
   return (
-    <div>hi</div>
+    <DashboardHome />
   );
 }
