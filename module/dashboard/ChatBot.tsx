@@ -11,8 +11,21 @@ import type { Course } from "@/module/course/types/course.types";
 import { motion } from "motion/react";
 import { GradientBackground } from "@/components/ui/gradient-background";
 import { Sparkles, BookOpen, Video, Zap } from "lucide-react";
+import Link from "next/link";
 
-const DashboardHome = () => {
+type RecentCourse = {
+    id: string;
+    courseId: string;
+    courseName: string;
+    courseDescription: string;
+    level: string;
+    createdAt: string;
+    _count: {
+        chapters: number;
+    };
+};
+
+const DashboardHome = ({ initialCourses }: { initialCourses: RecentCourse[] }) => {
     const [topic, setTopic] = useState("");
     const [loading, setLoading] = useState(false);
     const [course, setCourse] = useState<Course | null>(null);
@@ -106,6 +119,67 @@ const DashboardHome = () => {
                             </span>
                         </div>
                     ))}
+                </motion.div>
+
+                {/* Recent Course History */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.35, duration: 0.5 }}
+                    className="w-full max-w-5xl"
+                >
+                    <div className="glass-strong rounded-2xl p-6 shadow-2xl">
+                        <div className="mb-4 flex items-center justify-between">
+                            <div>
+                                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+                                    Generated Course History
+                                </h2>
+                                <p className="text-sm text-gray-600 dark:text-gray-400">
+                                    Your recently generated courses are saved here.
+                                </p>
+                            </div>
+                        </div>
+
+                        {initialCourses.length > 0 ? (
+                            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                                {initialCourses.map((item) => (
+                                    <Link
+                                        key={item.id}
+                                        href={`/course/${item.courseId}`}
+                                        className="group rounded-2xl border border-gray-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-indigo-300 hover:shadow-xl dark:border-neutral-800 dark:bg-neutral-900"
+                                    >
+                                        <div className="mb-3 flex items-center justify-between">
+                                            <span className="inline-flex rounded-full bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-600 dark:text-indigo-300">
+                                                {item.level}
+                                            </span>
+                                            <span className="text-xs text-gray-500 dark:text-gray-400">
+                                                {new Intl.DateTimeFormat("en-US", {
+                                                    month: "short",
+                                                    day: "numeric",
+                                                }).format(new Date(item.createdAt))}
+                                            </span>
+                                        </div>
+                                        <h3 className="mb-2 text-lg font-semibold text-gray-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-300">
+                                            {item.courseName}
+                                        </h3>
+                                        <p className="mb-4 line-clamp-2 text-sm text-gray-600 dark:text-gray-400">
+                                            {item.courseDescription}
+                                        </p>
+                                        <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
+                                            <span>{item._count.chapters} chapters</span>
+                                            <span className="text-indigo-600 transition-transform group-hover:translate-x-1 dark:text-indigo-300">
+                                                Open →
+                                            </span>
+                                        </div>
+                                    </Link>
+                                ))}
+                            </div>
+                        ) : (
+                            <div className="rounded-2xl border border-dashed border-gray-300 p-8 text-center text-sm text-gray-600 dark:border-neutral-700 dark:text-gray-400">
+                                No generated courses yet. Create your first course and it will appear here.
+                            </div>
+                        )}
+                    </div>
                 </motion.div>
 
                 {/* Course Generation Input */}

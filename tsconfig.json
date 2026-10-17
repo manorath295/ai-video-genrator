@@ -24,11 +24,30 @@
   },
   "include": [
     "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
+    "app/**/*.ts",
+    "app/**/*.tsx",
+    "components/**/*.ts",
+    "components/**/*.tsx",
+    "hooks/**/*.ts",
+    "hooks/**/*.tsx",
+    "lib/**/*.ts",
+    "lib/**/*.tsx",
+    "module/**/*.ts",
+    "module/**/*.tsx",
+    "remotion/**/*.ts",
+    "remotion/**/*.tsx",
+    "prisma.config.ts",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules",
+    ".agent",
+    ".agents",
+    ".cursor",
+    ".gemini",
+    ".next",
+    "lib/generated/prisma"
+  ]
 }

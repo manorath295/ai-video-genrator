@@ -78,6 +78,7 @@ export async function POST(
                         title: slide.title,
                         subtitle: slide.subtitle || null,
                         audioFileName: audioMap.get(slide.slideId) || null,
+                        interactiveCode: slide.interactiveCode || null,
                         narration: slide.narration.fullText,
                         chapterId: chapter.id,
                     },

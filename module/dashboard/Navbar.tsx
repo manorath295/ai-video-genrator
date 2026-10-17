@@ -4,6 +4,7 @@ import { Sidebar, SidebarBody, SidebarLink } from "@/components/ui/sidebar";
 import {
     IconArrowLeft,
     IconBrandTabler,
+    IconMovie,
     IconUserBolt,
 } from "@tabler/icons-react";
 import { motion } from "motion/react";
@@ -26,6 +27,13 @@ export function SidebarDemo() {
             href: "/profile",
             icon: (
                 <IconUserBolt className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
+            ),
+        },
+        {
+            label: "Product Ads",
+            href: "/ads",
+            icon: (
+                <IconMovie className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
             ),
         },
     ];
