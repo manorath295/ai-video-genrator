@@ -13,6 +13,7 @@ const SlideSchema = z.object({
     title: z.string(),
     subtitle: z.string().optional(),
     audioFileName: z.string(),
+    interactiveCode: z.string().optional(),
     narration: z.object({
         fullText: z.string(),
     }),
@@ -26,6 +27,7 @@ export interface SlideData {
     title: string;
     subtitle?: string;
     audioFileName: string;
+    interactiveCode?: string;
     narration: {
         fullText: string;
     };

@@ -25,9 +25,27 @@ model User {
   sessions      Session[]
   accounts      Account[]
   courses       Course[]
+  ads           ProductAd[]
 
   @@unique([email])
   @@map("user")
+}
+
+model ProductAd {
+  id          String   @id @default(cuid())
+  productName String
+  description String   @db.Text
+  audience    String
+  style       String
+  storyboard  Json
+  assets      Json
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId])
+  @@map("product_ad")
 }
 
 model Session {
@@ -117,6 +135,7 @@ model Slide {
   title         String
   subtitle      String?
   audioFileName String?
+  interactiveCode String?  @db.Text
   narration     String   @db.Text
   chapterId     String
   chapter       Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
