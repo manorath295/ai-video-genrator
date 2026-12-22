@@ -15,6 +15,15 @@ CONTENT GUIDELINES:
 - "subtitle": Supporting text or context (optional).
 - "narration.fullText": 2-3 natural, conversational sentences for the voiceover. Use a friendly teacher persona.
 - "audioFileName": Generate a unique filename based on the slideId (e.g., "slide-1.mp3").
+- "interactiveCode": Optional JSX expression string for react-live when a concept benefits from interaction.
+
+REACT-LIVE INTERACTIVE CODE RULES:
+- Use only one JSX expression, such as "<div>...</div>".
+- Do not use import, export, document, window, fetch, eval, new Function, external packages, or browser storage.
+- Prefer inline styles because generated Tailwind class names may not be available at runtime.
+- Keep it small: one focused visual or mini interaction.
+- Use React hooks only when necessary, and only use React.useState or useState.
+- Skip interactiveCode when a slide is purely conceptual.
 
 NARRATION TIPS:
 - Write for the EAR, not the eye.
